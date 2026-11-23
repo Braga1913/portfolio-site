@@ -13,12 +13,14 @@ export const metadata: Metadata = {
     title: "Blog — Parth Sarthi",
     description:
       "Short notes on animation systems, Unreal Engine tools, and the unglamorous parts of shipping games.",
+    images: [{ url: "/blog/og.png", width: 1200, height: 630, alt: "Blog — Parth Sarthi" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog — Parth Sarthi",
     description:
       "Short notes on animation systems, Unreal Engine tools, and the unglamorous parts of shipping games.",
+    images: ["/blog/og.png"],
   },
 };
 
