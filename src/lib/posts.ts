@@ -13,6 +13,7 @@ export type Post = {
   dateLabel: string;
   excerpt: string;
   tags: string[];
+  keywords: string[];
   html: string;
 };
 
@@ -28,6 +29,14 @@ function formatDate(value: unknown): string {
     year: "numeric",
     timeZone: "UTC",
   }).format(date);
+}
+
+function isoDate(value: unknown): string {
+  const raw = value instanceof Date ? value.toISOString() : String(value ?? "");
+  const day = raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  if (day) return day;
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
 }
 
 function toTags(value: unknown): string[] {
@@ -120,15 +129,20 @@ function readPosts(): Post[] {
       return {
         slug,
         title: String(data.title || slug),
-        date: String(data.date ?? ""),
+        date: isoDate(data.date),
         dateLabel: formatDate(data.date),
         excerpt: String(data.excerpt || excerptFrom(html)),
         tags: toTags(data.tags),
+        keywords: toTags(data.keywords ?? data.tags),
         html,
       } satisfies Post;
     });
 
-  return posts.sort((a, b) => b.date.localeCompare(a.date));
+  return posts.sort((a, b) => {
+    const at = new Date(a.date).getTime() || 0;
+    const bt = new Date(b.date).getTime() || 0;
+    return bt - at;
+  });
 }
 
 let cache: Post[] | null = null;

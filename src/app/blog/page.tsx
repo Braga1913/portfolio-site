@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   title: "Blog — Parth Sarthi",
   description:
     "Short notes on animation systems, Unreal Engine tools, and the unglamorous parts of shipping games.",
+  alternates: { canonical: "/blog/" },
+  openGraph: {
+    type: "website",
+    url: "/blog/",
+    title: "Blog — Parth Sarthi",
+    description:
+      "Short notes on animation systems, Unreal Engine tools, and the unglamorous parts of shipping games.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog — Parth Sarthi",
+    description:
+      "Short notes on animation systems, Unreal Engine tools, and the unglamorous parts of shipping games.",
+  },
 };
 
 export default function BlogIndex() {

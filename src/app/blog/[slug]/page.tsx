@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/posts";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -16,9 +17,28 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return {};
 
+  const url = `/blog/${post.slug}/`;
+  const publishedTime = post.date ? new Date(post.date).toISOString() : undefined;
+
   return {
     title: `${post.title} — Parth Sarthi`,
     description: post.excerpt,
+    keywords: post.keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      url,
+      publishedTime,
+      authors: [SITE.name],
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+    },
   };
 }
 
@@ -31,8 +51,33 @@ export default async function PostPage({
   const post = getPost(slug);
   if (!post) notFound();
 
+  const postUrl = absoluteUrl(`/blog/${post.slug}/`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date || undefined,
+    dateModified: post.date || undefined,
+    url: postUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+    image: absoluteUrl("/images/profile.jpg"),
+    author: { "@type": "Person", name: SITE.name, url: SITE.url },
+    publisher: {
+      "@type": "Person",
+      name: SITE.name,
+      url: SITE.url,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/images/profile.jpg") },
+    },
+    keywords: post.keywords.join(", "),
+  };
+
   return (
     <article className="px-6 lg:px-10 pt-32 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-2xl mx-auto">
         <Link
           href="/blog/"
