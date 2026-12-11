@@ -12,6 +12,9 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="hover:text-sakura transition-colors">
               Home
             </Link>
+            <Link href="/#projects" className="hover:text-sakura transition-colors">
+              Projects
+            </Link>
             <Link href="/blog/" className="text-sakura">
               Blog
             </Link>

@@ -82,12 +82,12 @@ export default async function PostPage({
   };
 
   return (
-    <article className="px-6 lg:px-10 pt-32 pb-24">
+    <article className="px-6 lg:px-10 pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-2xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         <Link
           href="/blog/"
           className="font-mono text-[10px] tracking-widest uppercase opacity-60 hover:text-sakura transition-colors"

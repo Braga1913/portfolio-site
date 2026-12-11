@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# visual studio
+/.vs/
+
+# local reference project
+/REFERENCE SITE/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

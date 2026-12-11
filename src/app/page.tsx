@@ -93,7 +93,29 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
-const PROJECTS = [
+type Project = {
+  title: string;
+  role: string;
+  year: string;
+  summary: string;
+  stack: string[];
+  accent: string;
+  gif: string;
+  slug?: string;
+  link?: string;
+};
+
+const PROJECTS: Project[] = [
+  {
+    title: "Rygnome",
+    role: "Animation Programmer",
+    year: "2026",
+    summary: "Rygnome is a C++17 animation engine with an OpenGL 3.3 Core viewport and an ImGui editor shell. It imports skeletal meshes through Assimp, evaluates animation clips on a deterministic frame tick, and edits them in a sequencer with keyframes, record mode, and multiple interpolation types. Rigging is scaffolded in Lua but not yet wired into the engine.",
+    stack: ["C++", "OpenGL 3.3 Core", "Lua 5.4.7"],
+    accent: "bg-lavender",
+    gif: `${basePath}/projects/rygnome/cover.svg`,
+    slug: "rygnome",
+  },
   {
     title: "Baoli",
     role: "Unreal Generalist",
@@ -390,6 +412,15 @@ export default function Home() {
                           {s}
                         </span>
                       ))}
+                      {p.slug && (
+                        <a
+                          href={`${basePath}/projects/${p.slug}/`}
+                          className="ml-auto font-mono text-[10px] tracking-widest uppercase text-sakura hover:underline"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          View project →
+                        </a>
+                      )}
                       {p.link && (
                         <a href={p.link} target="_blank" rel="noopener noreferrer" className="ml-auto font-mono text-[10px] tracking-widest uppercase text-sakura hover:underline" onClick={(e) => e.stopPropagation()}>
                           View on Steam →

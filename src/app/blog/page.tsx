@@ -28,7 +28,7 @@ export default function BlogIndex() {
   const posts = getAllPosts();
 
   return (
-    <section className="px-6 lg:px-10 pt-32 pb-24">
+    <section className="px-6 lg:px-10 pt-24 pb-24">
       <div className="max-w-4xl mx-auto">
         <span className="font-mono text-xs tracking-widest opacity-60">WRITINGS</span>
         <h1 className="font-display text-5xl lg:text-7xl mt-3 leading-[0.95]">

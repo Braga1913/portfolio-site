@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F5F1EA"/>
+  <g stroke="#3A3230" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M0 500H800"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600"/>
+  </g>
+  <circle cx="640" cy="150" r="150" fill="#D9C7F0" fill-opacity="0.55"/>
+  <circle cx="160" cy="470" r="110" fill="#D9C7F0" fill-opacity="0.35"/>
+  <text x="64" y="300" font-family="Impact, 'Arial Narrow', sans-serif" font-size="132" letter-spacing="4" fill="#3A3230">RYGNOME</text>
+  <text x="68" y="352" font-family="'Courier New', monospace" font-size="18" letter-spacing="8" fill="#3A3230" fill-opacity="0.55">ANIMATION ENGINE</text>
+  <text x="68" y="540" font-family="'Courier New', monospace" font-size="14" letter-spacing="5" fill="#3A3230" fill-opacity="0.4">COVER COMING SOON</text>
+</svg>
