@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">XIAO head tracker enclosure blueprint</title>
+  <desc id="desc">Black and white schematic with a top view of the second floor and a side cross-section. The Li-Po battery lies horizontally on the bottom floor under a roof deck. On the second floor, the XIAO ESP32-C3 sits front-left facing forward, the MPU-6500 sits in the center facing forward, and the slide switch sits back-left.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrowSmall" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFFFFF"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1172" height="792" fill="none" stroke="#000000" stroke-width="2"/>
+
+  <g font-family="Consolas, 'Courier New', monospace" fill="#000000">
+    <text x="56" y="52" font-size="26" font-weight="700" letter-spacing="2">XIAO HEAD TRACKER</text>
+    <text x="56" y="78" font-size="13">SELF-FABRICATED WIRELESS 3DOF HEAD TRACKER / ENCLOSURE LAYOUT</text>
+    <text x="1144" y="52" text-anchor="end" font-size="13" font-weight="700">NOT TO SCALE</text>
+    <text x="1144" y="78" text-anchor="end" font-size="12">TOP VIEW: FORWARD IS UP / SIDE VIEW: FORWARD IS RIGHT</text>
+
+    <!-- Top view panel -->
+    <rect x="48" y="110" width="520" height="500" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+    <text x="68" y="142" font-size="15" font-weight="700" letter-spacing="1.5">SECOND FLOOR - TOP VIEW</text>
+    <text x="68" y="164" font-size="12">Looking down into the box; the battery sits below the roof deck</text>
+
+    <!-- forward arrow above box -->
+    <line x1="310" y1="210" x2="310" y2="182" stroke="#000000" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="324" y="202" font-size="12" font-weight="700">FORWARD</text>
+
+    <!-- box outline -->
+    <rect x="130" y="230" width="360" height="330" rx="8" fill="none" stroke="#000000" stroke-width="4"/>
+
+    <!-- battery dashed, beneath roof -->
+    <rect x="175" y="285" width="270" height="220" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <text x="432" y="480" text-anchor="end" font-size="12" font-weight="700">524350 Li-Po</text>
+    <text x="432" y="496" text-anchor="end" font-size="10">(first floor, under roof)</text>
+
+    <!-- ESP32 pocket walls -->
+    <path d="M145 335 L145 245 L262 245 L262 335" fill="none" stroke="#000000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- ESP32 block -->
+    <rect x="155" y="255" width="100" height="65" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+    <text x="197" y="283" text-anchor="middle" font-size="11">XIAO</text>
+    <text x="197" y="299" text-anchor="middle" font-size="11">ESP32-C3</text>
+    <line x1="238" y1="307" x2="238" y2="274" stroke="#000000" stroke-width="2" marker-end="url(#arrowSmall)"/>
+    <text x="150" y="355" font-size="10">front-left</text>
+
+    <!-- MPU block -->
+    <rect x="240" y="385" width="100" height="60" rx="4" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+    <text x="278" y="420" text-anchor="middle" font-size="11" fill="#FFFFFF">MPU-6500</text>
+    <line x1="322" y1="433" x2="322" y2="398" stroke="#FFFFFF" stroke-width="2" marker-end="url(#arrowWhite)"/>
+    <text x="278" y="466" text-anchor="middle" font-size="10">center</text>
+
+    <!-- switch block -->
+    <rect x="150" y="480" width="105" height="40" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="202" y="497" text-anchor="middle" font-size="10" font-weight="700">SLIDE SWITCH</text>
+    <text x="202" y="511" text-anchor="middle" font-size="9">3-pin / BAT+</text>
+    <text x="150" y="540" font-size="10">back-left</text>
+
+    <!-- Side cross-section panel -->
+    <rect x="610" y="110" width="542" height="500" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+    <text x="630" y="142" font-size="15" font-weight="700" letter-spacing="1.5">SIDE CROSS-SECTION</text>
+    <text x="630" y="164" font-size="12">Looking from the left side; the battery lies flat on the bottom floor</text>
+
+    <!-- box outline side -->
+    <rect x="690" y="230" width="390" height="310" rx="6" fill="none" stroke="#000000" stroke-width="4"/>
+
+    <!-- battery on floor -->
+    <rect x="735" y="480" width="290" height="60" rx="8" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <text x="880" y="509" text-anchor="middle" font-size="12" font-weight="700">524350 Li-Po battery</text>
+    <text x="880" y="525" text-anchor="middle" font-size="10">lying flat on the bottom floor</text>
+
+    <!-- roof deck -->
+    <line x1="718" y1="435" x2="1052" y2="435" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+    <text x="880" y="457" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">ROOF / SECOND-FLOOR DECK</text>
+
+    <!-- switch on roof (back / left) -->
+    <rect x="745" y="390" width="72" height="42" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="781" y="416" text-anchor="middle" font-size="9" font-weight="700">SWITCH</text>
+
+    <!-- MPU on roof (center) -->
+    <rect x="870" y="378" width="64" height="54" rx="4" fill="#000000" stroke="#000000" stroke-width="2.5"/>
+    <text x="902" y="409" text-anchor="middle" font-size="10" fill="#FFFFFF">MPU</text>
+    <line x1="902" y1="374" x2="902" y2="350" stroke="#000000" stroke-width="1.5"/>
+    <line x1="902" y1="350" x2="950" y2="350" stroke="#000000" stroke-width="1.5"/>
+    <text x="956" y="354" font-size="11">MPU-6500 (faces forward)</text>
+
+    <!-- ESP32 on roof (front / right) with retaining walls -->
+    <line x1="985" y1="435" x2="985" y2="375" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+    <line x1="1058" y1="435" x2="1058" y2="375" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+    <rect x="994" y="368" width="55" height="64" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+    <text x="1021" y="404" text-anchor="middle" font-size="9">ESP32</text>
+
+    <!-- forward arrow bottom right -->
+    <line x1="930" y1="582" x2="1045" y2="582" stroke="#000000" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="987" y="603" text-anchor="middle" font-size="12" font-weight="700">FORWARD</text>
+
+    <!-- Legend -->
+    <rect x="48" y="640" width="1104" height="150" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+    <text x="68" y="672" font-size="13" font-weight="700" letter-spacing="1.5">LEGEND</text>
+
+    <rect x="68" y="692" width="22" height="16" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="100" y="705" font-size="12">XIAO ESP32-C3</text>
+
+    <rect x="290" y="692" width="22" height="16" fill="#000000" stroke="#000000" stroke-width="2"/>
+    <text x="322" y="705" font-size="12">MPU-6500 IMU</text>
+
+    <rect x="500" y="692" width="22" height="16" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="532" y="705" font-size="12">524350 Li-Po battery</text>
+
+    <rect x="760" y="692" width="22" height="16" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
+    <text x="792" y="705" font-size="12">Slide switch + retaining walls</text>
+
+    <rect x="68" y="730" width="22" height="16" fill="none" stroke="#000000" stroke-width="3"/>
+    <text x="100" y="743" font-size="12">PVC / celuka enclosure shell</text>
+
+    <text x="360" y="743" font-size="11">Battery on first floor - roof deck above it - ESP32, MPU-6500 and switch on second floor.</text>
+    <text x="68" y="772" font-size="10">Schematic layout only; not to scale and not a cut list.</text>
+  </g>
+</svg>

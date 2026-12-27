@@ -45,6 +45,8 @@ function CloseIcon() {
   );
 }
 
+const isVideo = (src: string) => /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+
 export default function ProjectGallery({ images, title }: Props) {
   const [index, setIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -110,27 +112,45 @@ export default function ProjectGallery({ images, title }: Props) {
         onPointerLeave={() => (startX.current = null)}
       >
         <div className="flex h-full w-full" style={trackStyle(index)}>
-          {images.map((src, i) => (
-            <button
-              type="button"
-              key={`${src}-${i}`}
-              onClick={() => {
-                if (Date.now() - lastSwipe.current < 300) return;
-                setLightboxIndex(i);
-                setOpen(true);
-              }}
-              className="shrink-0 w-full h-full cursor-zoom-in outline-none focus:outline-none"
-              aria-label={`Open ${title} image ${i + 1}`}
-            >
-              <img
-                src={src}
-                alt={`${title} image ${i + 1}`}
-                loading={i === 0 ? "eager" : "lazy"}
-                draggable={false}
-                className="w-full h-full object-cover"
-              />
-            </button>
-          ))}
+          {images.map((src, i) => {
+            if (isVideo(src)) {
+              return (
+                <div key={`${src}-${i}`} className="shrink-0 w-full h-full bg-black">
+                  <video
+                    src={src}
+                    controls
+                    muted
+                    loop
+                    playsInline
+                    preload={i === 0 ? "auto" : "metadata"}
+                    aria-label={`${title} video ${i + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              );
+            }
+            return (
+              <button
+                type="button"
+                key={`${src}-${i}`}
+                onClick={() => {
+                  if (Date.now() - lastSwipe.current < 300) return;
+                  setLightboxIndex(i);
+                  setOpen(true);
+                }}
+                className="shrink-0 w-full h-full cursor-zoom-in outline-none focus:outline-none"
+                aria-label={`Open ${title} image ${i + 1}`}
+              >
+                <img
+                  src={src}
+                  alt={`${title} image ${i + 1}`}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  draggable={false}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            );
+          })}
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/20 to-transparent" />
@@ -188,12 +208,24 @@ export default function ProjectGallery({ images, title }: Props) {
                   className="shrink-0 w-full h-full flex items-center justify-center p-4 sm:p-10"
                   onClick={(event) => event.stopPropagation()}
                 >
-                  <img
-                    src={src}
-                    alt={`${title} image ${i + 1}`}
-                    draggable={false}
-                    className="max-h-[88vh] max-w-[92vw] rounded-lg object-contain shadow-2xl"
-                  />
+                  {isVideo(src) ? (
+                    <video
+                      src={src}
+                      controls
+                      autoPlay
+                      loop
+                      playsInline
+                      aria-label={`${title} video ${i + 1}`}
+                      className="max-h-[88vh] max-w-[92vw] rounded-lg object-contain shadow-2xl"
+                    />
+                  ) : (
+                    <img
+                      src={src}
+                      alt={`${title} image ${i + 1}`}
+                      draggable={false}
+                      className="max-h-[88vh] max-w-[92vw] rounded-lg object-contain shadow-2xl"
+                    />
+                  )}
                 </div>
               ))}
             </div>

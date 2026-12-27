@@ -101,6 +101,7 @@ type Project = {
   stack: string[];
   accent: string;
   gif: string;
+  imageFit?: "cover" | "contain";
   slug?: string;
   link?: string;
 };
@@ -115,6 +116,17 @@ const PROJECTS: Project[] = [
     accent: "bg-lavender",
     gif: `${basePath}/projects/rygnome/cover.svg`,
     slug: "rygnome",
+  },
+  {
+    title: "XIAO Head Tracker Live Link",
+    role: "Animation Programmer",
+    year: "2026",
+    summary: "An Unreal Engine plugin that reads OpenTrack's FreeTrack shared-memory head tracking and publishes it over Live Link. A weighted bone-chain AnimGraph node, Persona preview retarget asset, and CineCamera component consume the stream for live head-driven cameras and characters.",
+    stack: ["Unreal Engine", "C++", "Live Link"],
+    accent: "bg-mint",
+    gif: `${basePath}/projects/xiao-head-tracker/cover.gif`,
+    imageFit: "contain",
+    slug: "xiao-head-tracker",
   },
   {
     title: "Baoli",
@@ -389,7 +401,7 @@ export default function Home() {
                       src={p.gif}
                       alt={p.title}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className={`w-full h-full ${p.imageFit === "contain" ? "object-contain" : "object-cover"} group-hover:scale-105 transition-transform duration-700`}
                     />
                     <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest bg-background/90 px-2 py-1 rounded-full">
                       0{i + 1}
